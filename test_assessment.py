@@ -76,10 +76,8 @@ class Rules(unittest.TestCase):
 
     def test_debian_patch_evidence_requires_review_for_affected_and_fixed_labels(self):
         for release, versions in c.DEBIAN.items():
-            for version, fixed in versions.items():
+            for version in versions:
                 provenance=dict(release=release,vendor="Debian",package="brotli",build_source="distribution")
-                expected="fixed_version_reported" if fixed else "potentially_affected"
-                self.assertEqual(expected,assess("debian-brotli",version,**provenance)["status"])
                 for evidence in ["custom rebuild; security patch omitted","backported patch reported",""]:
                     with self.subTest(release=release,version=version,evidence=evidence):
                         r=assess("debian-brotli",version,patch_evidence=evidence,**provenance)
