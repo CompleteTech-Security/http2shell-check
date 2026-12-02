@@ -1,0 +1,30 @@
+{
+ "outputs": {
+  "README.md": {
+   "bytes": 13907,
+   "fingerprint": "c6bc22f407489888ac3d2663bb24b51193d6decc9ca29da289c156976c665447",
+   "repository_id": 1433779392,
+   "sha256": "90ad7078453c4dbd7d82ad241b7a55c14408cb732d6a72ce9d051072d84d5424",
+   "staged_description": {
+    "live_description_sha256": "8ba7f1a1a592f71e01cd50a6495e25a81347085f9cf75876f9d1fefb439de274",
+    "sha256": "60ff15aa78e42d102867276a0f9d80ee33282e2c2f15731a74a2a67706c08123",
+    "text": "Check reported Brotli / HTTP2Shell evidence for CVE-2026-111497 with the CompleteTech LLC checker."
+   },
+   "tagline_sha256": "d9c809d9a6ba1a78be74656293b8c32e4d0b730b727acba1ce26e30cd01c5e60"
+  },
+  "card.svg": {
+   "bytes": 25724,
+   "fingerprint": "2e6626850ab6f225c133febcd3569796c4e9810d1abd5d92cbedce6b7b0a7348",
+   "repository_id": 1433779392,
+   "sha256": "0f100169960ff49fdc74f1dbd97bbf8957bc14f8a9b862342854cfe9452c5063",
+   "staged_description": {
+    "live_description_sha256": "8ba7f1a1a592f71e01cd50a6495e25a81347085f9cf75876f9d1fefb439de274",
+    "sha256": "60ff15aa78e42d102867276a0f9d80ee33282e2c2f15731a74a2a67706c08123",
+    "text": "Check reported Brotli / HTTP2Shell evidence for CVE-2026-111497 with the CompleteTech LLC checker."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

@@ -1,13 +1,36 @@
-<p align="center"><img src="docs/images/banner.png" alt="HTTP2Shell Check — Brotli decoder exposure assessment by CompleteTech LLC" width="100%"></p>
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="http2shell-check by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech Security** · [All checkers](https://github.com/CompleteTech-Security) · [Reference](docs/REFERENCE.md) · [Licensing](LICENSING.md) · [Security](SECURITY.md)
+<!-- showcase:nav:end -->
+
+<!-- showcase:badges:start -->
+<p align="center">
+  <img src="https://img.shields.io/badge/language-Python-1E3A8A" alt="Language Python">
+  <img src="https://img.shields.io/badge/type-CVE%20checker-005ADD" alt="Type CVE checker">
+  <a href="LICENSING.md"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%7C%20commercial-64748B" alt="AGPL-3.0 or commercial license"></a>
+  <a href="https://github.com/CompleteTech-Security/http2shell-check/actions/workflows/tests.yml"><img src="https://github.com/CompleteTech-Security/http2shell-check/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+</p>
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=2c6b50987b2d2a85d9a452dfc2899854ad853031baa63e0a6c0d0822ddd0aed2 -->
+<p align="center"><b>Check reported Brotli / HTTP2Shell evidence for CVE-2026-111497 with the CompleteTech LLC checker.</b></p>
+<!-- showcase:tagline:end -->
+
+---
 
 <p align="center">
 <a href="https://github.com/CompleTetech-Security/http2shell-check/actions/workflows/tests.yml"><img src="https://github.com/CompleTetech-Security/http2shell-check/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 <img src="https://img.shields.io/badge/Python-3.10%2B-1E3A8A" alt="Python 3.10+">
-<img src="https://img.shields.io/badge/dependencies-none-166534" alt="No dependencies">
+<img src="https://img.shields.io/badge/dependencies-none-005ADD" alt="No dependencies">
 <a href="LICENSING.md">AGPL-3.0 / commercial</a>
 </p>
 
-# HTTP2Shell Check
 
 **Brotli decoder exposure, with evidence.**
 
@@ -15,26 +38,7 @@
 
 It covers native Brotli, Node.js, Bun, Python Brotli/brotlicffi, Brotli4j, Envoy, Istio, and exact Debian source-package snapshots. The standalone Python checker makes no network requests, imports no decoder, and sends no exploit payloads. Version comparisons are triage, not proof: exploitability is always `not_tested`, and a reported fixed version is not a verified deployed patch.
 
-## Contents
-
-- [Requirements](#requirements)
-- [Quick start](#quick-start)
-- [Usage](#usage)
-- [The report](#the-report)
-- [Interpreting results](#interpreting-results)
-- [Coverage and limitations](#coverage-and-limitations)
-- [Safety and privacy](#safety-and-privacy)
-- [Documentation](#documentation)
-- [Agent skill](#agent-skill)
-- [Development](#development)
-- [Contributing and security](#contributing-and-security)
-- [License and branding](#license-and-branding)
-
-## Requirements
-
-Python 3.10+ on Windows, Linux, or macOS. There is nothing to install: the checker and its tests use only the standard library. Use `python3` where `python` is not available.
-
-## Quick start
+## Quick Start
 
 ```sh
 git clone https://github.com/CompleTetech-Security/http2shell-check.git
@@ -54,7 +58,36 @@ python http2shell_check.py --inventory runtime.json --format json
 
 Existing output files are refused unless `--force` is given. Keep real inventories and reports outside Git. The checker file also works when copied elsewhere; supply `--logo approved-logo.png` if you want a logo in HTML reports.
 
-## Usage
+## The Report
+
+The HTML report is one offline, script-free file. It includes an embedded logo, summary counts, prioritized component observations, evidence, unknowns, coverage gaps, remediation, branch fixes, and source links. It adapts to light and dark themes and prints cleanly. Use `--brand "Your Organization" --logo approved-logo.png` for custom branding.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png"><img src="docs/images/report-light.png" alt="Synthetic Brotli exposure report with component counts and evidence" width="100%"></picture>
+
+[Open the synthetic example](docs/example-report.html). The screenshots show actual generated output; no targets were scanned. See also the [narrow layout](docs/images/report-narrow.png) and [print preview](docs/images/report-print.png).
+
+## Notes
+
+### Contents
+
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Usage](#usage)
+- [The report](#the-report)
+- [Interpreting results](#interpreting-results)
+- [Coverage and limitations](#coverage-and-limitations)
+- [Safety and privacy](#safety-and-privacy)
+- [Documentation](#documentation)
+- [Agent skill](#agent-skill)
+- [Development](#development)
+- [Contributing and security](#contributing-and-security)
+- [License and branding](#license-and-branding)
+
+### Requirements
+
+Python 3.10+ on Windows, Linux, or macOS. There is nothing to install: the checker and its tests use only the standard library. Use `python3` where `python` is not available.
+
+### Usage
 
 Supply at least one input. `--component`, `--inventory`, `--pip-list`, and `--node-inventory` are repeatable and combinable; each creates independent observations.
 
@@ -90,15 +123,7 @@ The canonical inventory schema, adapter details, field limits, and the complete 
 
 An interruption during assessment publishes the completed component observations with `complete=false`. An interruption during output preserves an existing destination and may leave no new report. Operational errors are not assessment results, and a partial report is not a complete one.
 
-## The report
-
-The HTML report is one offline, script-free file. It includes an embedded logo, summary counts, prioritized component observations, evidence, unknowns, coverage gaps, remediation, branch fixes, and source links. It adapts to light and dark themes and prints cleanly. Use `--brand "Your Organization" --logo approved-logo.png` for custom branding.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png"><img src="docs/images/report-light.png" alt="Synthetic Brotli exposure report with component counts and evidence" width="100%"></picture>
-
-[Open the synthetic example](docs/example-report.html). The screenshots show actual generated output; no targets were scanned. See also the [narrow layout](docs/images/report-narrow.png) and [print preview](docs/images/report-print.png).
-
-## Interpreting results
+### Interpreting results
 
 | Status | Meaning |
 | --- | --- |
@@ -109,7 +134,7 @@ The HTML report is one offline, script-free file. It includes an embedded logo, 
 
 Unknown results do not trigger exit code 1 but are prominently counted. A successful command is not a clean security assessment, and report counts are not an asset safety verdict. Each component copy is assessed separately, so a fixed result never erases an affected or unknown copy.
 
-## Coverage and limitations
+### Coverage and limitations
 
 Rules are embedded and dated **2026-10-25**; they are offline snapshots, not an automatically refreshed feed. Each product identifier below is assessed by its own rule:
 
@@ -138,7 +163,7 @@ Not provided: exhaustive discovery, SBOM ingestion, loaded-code attestation, pas
 
 This tool complements [node2shell-check](https://github.com/CompleTetech-Security/node2shell-check), whose Node.js interface and ownership remain unchanged. See [scope and template parity](docs/SCOPE.md).
 
-## Safety and privacy
+### Safety and privacy
 
 - The checker is offline. It reads only the local inputs and optional logo you supply and writes only the output you choose. It performs no network calls, shell execution, application imports, or decoder invocations.
 - Input parsing is bounded, HTML output escapes all input values, and CSV cells that look like formulas are neutralized.
@@ -146,7 +171,7 @@ This tool complements [node2shell-check](https://github.com/CompleTetech-Securit
 - `collect_python.py` reads installed package metadata only, in the interpreter that runs it. It never imports Brotli or application code. Run it only in an environment you are authorized to inspect.
 - Use only authorized inventories, and keep real inventories, reports, and secrets outside Git. Examples in this repository are synthetic.
 
-## Documentation
+### Documentation
 
 - [CLI and schemas](docs/REFERENCE.md): canonical multi-component JSON, pip-list subset, Node collector adapter, all options, exit codes, and result schema.
 - [Brotli methodology](docs/HTTP2SHELL.md): affected and fixed intervals, uncertainty, decoder prerequisites, mitigation, and remediation.
@@ -155,11 +180,11 @@ This tool complements [node2shell-check](https://github.com/CompleTetech-Securit
 - [Validation](docs/VALIDATION.md): test coverage, example reproduction, and visual checks.
 - [Changelog](CHANGELOG.md).
 
-## Agent skill
+### Agent skill
 
 The [agent skill](skills/http2shell-check/SKILL.md) invokes this CLI using authorized local inventories, including after separate installation. To install it separately, copy the entire `skills/http2shell-check/` directory to `.agents/skills/http2shell-check/` in your chosen project, or to your agent's personal skill directory. Preserve any existing installation before copying. The installed skill locates the checker separately; it does not bundle another implementation.
 
-## Development
+### Development
 
 ```sh
 python -m unittest -v
@@ -169,12 +194,36 @@ git diff --check
 
 Tests use synthetic inputs and mocks only. See [docs/VALIDATION.md](docs/VALIDATION.md) for what the suite covers and how the synthetic example report is regenerated.
 
-## Contributing and security
+### Contributing and security
 
 Open a focused issue and pull request; see [CONTRIBUTING.md](CONTRIBUTING.md). Report sensitive checker flaws privately as described in [SECURITY.md](SECURITY.md).
 
-## License and branding
+### License and branding
 
 Licensed under [AGPL-3.0](LICENSE), including commercial use under its terms, or under a separately agreed [commercial license](LICENSING.md) from CompleteTech LLC. Names and logos have [separate brand restrictions](BRAND_ASSETS.md).
 
-<p align="center"><a href="https://complete.tech"><img src="assets/logo.png" alt="CompleteTech LLC" width="160"></a><br>Built by CompleteTech LLC · Innovation at Every Integration</p>
+## Licensing
+
+<!-- showcase:license -->
+<!-- showcase:license:sha256=63a145a371940e302378f05cdb589e95010127c3583671a7e691eb9db5a329a3 -->
+<!-- showcase:license:body:start -->
+Available under the GNU AGPL-3.0 or a commercial license; see `LICENSE` and `LICENSING.md`.
+<!-- showcase:license:body:end -->
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
