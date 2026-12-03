@@ -27,7 +27,7 @@
 <p align="center">
 <a href="https://github.com/CompleTetech-Security/http2shell-check/actions/workflows/tests.yml"><img src="https://github.com/CompleTetech-Security/http2shell-check/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 <img src="https://img.shields.io/badge/Python-3.10%2B-1E3A8A" alt="Python 3.10+">
-<img src="https://img.shields.io/badge/dependencies-none-005ADD" alt="No dependencies">
+<img src="https://img.shields.io/badge/dependencies-none-166534" alt="No dependencies">
 <a href="LICENSING.md">AGPL-3.0 / commercial</a>
 </p>
 
