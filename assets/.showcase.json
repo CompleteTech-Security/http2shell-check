@@ -1,0 +1,14 @@
+{
+ "outputs": {
+  "social-preview.png": {
+   "bytes": 108584,
+   "fingerprint": "edc0a3ce9f795cf3cec75c1c220a3dfd0f8a1145d60163e286c158f80dddf7b2",
+   "live_social_preview": true,
+   "repository_id": 1433779392,
+   "sha256": "8af60d4fb73f7207b2f6f65669a7b84438d6e52b3a2d16b03fbb8950743ed25b"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
