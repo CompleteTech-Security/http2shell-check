@@ -1,4 +1,28 @@
-<p align="center"><img src="docs/images/banner.png" alt="HTTP2Shell Check — Brotli decoder exposure assessment by CompleteTech LLC" width="100%"></p>
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="http2shell-check by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech Security** · [All checkers](https://github.com/CompleteTech-Security) · [Reference](docs/REFERENCE.md) · [Licensing](LICENSING.md) · [Security](SECURITY.md)
+<!-- showcase:nav:end -->
+
+<!-- showcase:badges:start -->
+<p align="center">
+  <img src="https://img.shields.io/badge/language-Python-1E3A8A" alt="Language Python">
+  <img src="https://img.shields.io/badge/type-CVE%20checker-005ADD" alt="Type CVE checker">
+  <a href="LICENSING.md"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%7C%20commercial-64748B" alt="AGPL-3.0 or commercial license"></a>
+  <a href="https://github.com/CompleteTech-Security/http2shell-check/actions/workflows/tests.yml"><img src="https://github.com/CompleteTech-Security/http2shell-check/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+</p>
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=3043b862a27ecf392b7f14c87d6397451d68ef9edf20ab4561beee3255593b11 -->
+<p align="center"><b>Check Brotli and runtime versions for CVE-2026-111497 (HTTP2Shell) offline, with CompleteTech LLC reports.</b></p>
+<!-- showcase:tagline:end -->
+
+---
 
 <p align="center">
 <a href="https://github.com/CompleTetech-Security/http2shell-check/actions/workflows/tests.yml"><img src="https://github.com/CompleTetech-Security/http2shell-check/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
@@ -7,7 +31,6 @@
 <a href="LICENSING.md">AGPL-3.0 / commercial</a>
 </p>
 
-# HTTP2Shell Check
 
 **Brotli decoder exposure, with evidence.**
 
@@ -15,26 +38,23 @@
 
 It covers native Brotli, Node.js, Bun, Python Brotli/brotlicffi, Brotli4j, Envoy, Istio, and exact Debian source-package snapshots. The standalone Python checker makes no network requests, imports no decoder, and sends no exploit payloads. Version comparisons are triage, not proof: exploitability is always `not_tested`, and a reported fixed version is not a verified deployed patch.
 
-## Contents
+**Contents**
 
-- [Requirements](#requirements)
-- [Quick start](#quick-start)
-- [Usage](#usage)
-- [The report](#the-report)
-- [Interpreting results](#interpreting-results)
-- [Coverage and limitations](#coverage-and-limitations)
-- [Safety and privacy](#safety-and-privacy)
+- [Quick Start](#quick-start)
+  - [Requirements](#requirements)
+- [The Report](#the-report)
+  - [Interpreting results](#interpreting-results)
+- [Version Rules](#version-rules)
+- [Limits](#limits)
+  - [Safety and privacy](#safety-and-privacy)
+- [Reference](#reference)
 - [Documentation](#documentation)
 - [Agent skill](#agent-skill)
 - [Development](#development)
 - [Contributing and security](#contributing-and-security)
-- [License and branding](#license-and-branding)
+- [License](#license)
 
-## Requirements
-
-Python 3.10+ on Windows, Linux, or macOS. There is nothing to install: the checker and its tests use only the standard library. Use `python3` where `python` is not available.
-
-## Quick start
+## Quick Start
 
 ```sh
 git clone https://github.com/CompleTetech-Security/http2shell-check.git
@@ -54,7 +74,69 @@ python http2shell_check.py --inventory runtime.json --format json
 
 Existing output files are refused unless `--force` is given. Keep real inventories and reports outside Git. The checker file also works when copied elsewhere; supply `--logo approved-logo.png` if you want a logo in HTML reports.
 
-## Usage
+### Requirements
+
+Python 3.10+ on Windows, Linux, or macOS. There is nothing to install: the checker and its tests use only the standard library. Use `python3` where `python` is not available.
+
+## The Report
+
+The HTML report is one offline, script-free file. It includes an embedded logo, summary counts, prioritized component observations, evidence, unknowns, coverage gaps, remediation, branch fixes, and source links. It adapts to light and dark themes and prints cleanly. Use `--brand "Your Organization" --logo approved-logo.png` for custom branding.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png"><img src="docs/images/report-light.png" alt="Synthetic Brotli exposure report with component counts and evidence" width="100%"></picture>
+
+[Open the synthetic example](docs/example-report.html). The screenshots show actual generated output; no targets were scanned. See also the [narrow layout](docs/images/report-narrow.png) and [print preview](docs/images/report-print.png).
+
+### Interpreting results
+
+| Status | Meaning |
+| --- | --- |
+| `potentially_affected` | The reported version matches a verified affected interval or exact vendor package. Validate the actual deployed copy and input paths. |
+| `fixed_version_reported` | The version meets the applicable rule. Deployed patch state and safety remain unverified. |
+| `unsupported_runtime` | An older, unsupported Node.js line needs an upgrade or vendor review. This is not CVE confirmation. |
+| `unknown` | Missing, disputed, qualified, custom, conflicting, or uncovered evidence needs review. |
+
+Unknown results do not trigger exit code 1 but are prominently counted. A successful command is not a clean security assessment, and report counts are not an asset safety verdict. Each component copy is assessed separately, so a fixed result never erases an affected or unknown copy.
+
+## Version Rules
+
+Rules are embedded and dated **2026-10-25**; they are offline snapshots, not an automatically refreshed feed. Each product identifier below is assessed by its own rule:
+
+| Identifier | Component |
+| --- | --- |
+| `brotli` | Native Google Brotli (fixed independently by branch) |
+| `node`, `bun` | Node.js and Bun runtimes |
+| `python-brotli`, `brotlicffi` | PyPI packages |
+| `brotli4j` | Java Brotli4j (Maven) |
+| `envoy`, `istio` | Envoy proxy and Istio mesh |
+| `debian-brotli` | Exact Debian `brotli` source-package snapshots |
+
+Affected and fixed versions per identifier are tabulated in the [methodology](docs/HTTP2SHELL.md), and the primary sources behind them in the [verified source matrix](docs/SOURCES.md).
+
+## Limits
+
+Key boundaries:
+
+- Native Brotli maintenance fixes are independent from runtime and package fixes.
+- Python versions below the shared advisory lower bound are disputed and remain unknown.
+- Envoy findings use the exact affected patches named by its maintainer; older patches stay unknown.
+- Debian assessment requires exact source package, release, and version provenance. It does not infer patch state for binary packages, or for Node.js from libbrotli alone.
+- Red Hat generic comparisons are disabled.
+- Vendor, custom, or backported builds need vendor review. A reported fixed version is not a verified deployed patch, and a declared dependency does not prove an installed or loaded copy.
+- Configuration, reachability, and mitigation are operator-supplied evidence and never override version status.
+
+Not provided: exhaustive discovery, SBOM ingestion, loaded-code attestation, passive website scanning, and reachability tests.
+
+This tool complements [node2shell-check](https://github.com/CompleTetech-Security/node2shell-check), whose Node.js interface and ownership remain unchanged. See [scope and template parity](docs/SCOPE.md).
+
+### Safety and privacy
+
+- The checker is offline. It reads only the local inputs and optional logo you supply and writes only the output you choose. It performs no network calls, shell execution, application imports, or decoder invocations.
+- Input parsing is bounded, HTML output escapes all input values, and CSV cells that look like formulas are neutralized.
+- Output is staged and published atomically, never silently overwritten, and cannot replace an input, the checker, or a logo.
+- `collect_python.py` reads installed package metadata only, in the interpreter that runs it. It never imports Brotli or application code. Run it only in an environment you are authorized to inspect.
+- Use only authorized inventories, and keep real inventories, reports, and secrets outside Git. Examples in this repository are synthetic.
+
+## Reference
 
 Supply at least one input. `--component`, `--inventory`, `--pip-list`, and `--node-inventory` are repeatable and combinable; each creates independent observations.
 
@@ -90,63 +172,9 @@ The canonical inventory schema, adapter details, field limits, and the complete 
 
 An interruption during assessment publishes the completed component observations with `complete=false`. An interruption during output preserves an existing destination and may leave no new report. Operational errors are not assessment results, and a partial report is not a complete one.
 
-## The report
+## Notes
 
-The HTML report is one offline, script-free file. It includes an embedded logo, summary counts, prioritized component observations, evidence, unknowns, coverage gaps, remediation, branch fixes, and source links. It adapts to light and dark themes and prints cleanly. Use `--brand "Your Organization" --logo approved-logo.png` for custom branding.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png"><img src="docs/images/report-light.png" alt="Synthetic Brotli exposure report with component counts and evidence" width="100%"></picture>
-
-[Open the synthetic example](docs/example-report.html). The screenshots show actual generated output; no targets were scanned. See also the [narrow layout](docs/images/report-narrow.png) and [print preview](docs/images/report-print.png).
-
-## Interpreting results
-
-| Status | Meaning |
-| --- | --- |
-| `potentially_affected` | The reported version matches a verified affected interval or exact vendor package. Validate the actual deployed copy and input paths. |
-| `fixed_version_reported` | The version meets the applicable rule. Deployed patch state and safety remain unverified. |
-| `unsupported_runtime` | An older, unsupported Node.js line needs an upgrade or vendor review. This is not CVE confirmation. |
-| `unknown` | Missing, disputed, qualified, custom, conflicting, or uncovered evidence needs review. |
-
-Unknown results do not trigger exit code 1 but are prominently counted. A successful command is not a clean security assessment, and report counts are not an asset safety verdict. Each component copy is assessed separately, so a fixed result never erases an affected or unknown copy.
-
-## Coverage and limitations
-
-Rules are embedded and dated **2026-10-25**; they are offline snapshots, not an automatically refreshed feed. Each product identifier below is assessed by its own rule:
-
-| Identifier | Component |
-| --- | --- |
-| `brotli` | Native Google Brotli (fixed independently by branch) |
-| `node`, `bun` | Node.js and Bun runtimes |
-| `python-brotli`, `brotlicffi` | PyPI packages |
-| `brotli4j` | Java Brotli4j (Maven) |
-| `envoy`, `istio` | Envoy proxy and Istio mesh |
-| `debian-brotli` | Exact Debian `brotli` source-package snapshots |
-
-Affected and fixed versions per identifier are tabulated in the [methodology](docs/HTTP2SHELL.md), and the primary sources behind them in the [verified source matrix](docs/SOURCES.md).
-
-Key boundaries:
-
-- Native Brotli maintenance fixes are independent from runtime and package fixes.
-- Python versions below the shared advisory lower bound are disputed and remain unknown.
-- Envoy findings use the exact affected patches named by its maintainer; older patches stay unknown.
-- Debian assessment requires exact source package, release, and version provenance. It does not infer patch state for binary packages, or for Node.js from libbrotli alone.
-- Red Hat generic comparisons are disabled.
-- Vendor, custom, or backported builds need vendor review. A reported fixed version is not a verified deployed patch, and a declared dependency does not prove an installed or loaded copy.
-- Configuration, reachability, and mitigation are operator-supplied evidence and never override version status.
-
-Not provided: exhaustive discovery, SBOM ingestion, loaded-code attestation, passive website scanning, and reachability tests.
-
-This tool complements [node2shell-check](https://github.com/CompleTetech-Security/node2shell-check), whose Node.js interface and ownership remain unchanged. See [scope and template parity](docs/SCOPE.md).
-
-## Safety and privacy
-
-- The checker is offline. It reads only the local inputs and optional logo you supply and writes only the output you choose. It performs no network calls, shell execution, application imports, or decoder invocations.
-- Input parsing is bounded, HTML output escapes all input values, and CSV cells that look like formulas are neutralized.
-- Output is staged and published atomically, never silently overwritten, and cannot replace an input, the checker, or a logo.
-- `collect_python.py` reads installed package metadata only, in the interpreter that runs it. It never imports Brotli or application code. Run it only in an environment you are authorized to inspect.
-- Use only authorized inventories, and keep real inventories, reports, and secrets outside Git. Examples in this repository are synthetic.
-
-## Documentation
+### Documentation
 
 - [CLI and schemas](docs/REFERENCE.md): canonical multi-component JSON, pip-list subset, Node collector adapter, all options, exit codes, and result schema.
 - [Brotli methodology](docs/HTTP2SHELL.md): affected and fixed intervals, uncertainty, decoder prerequisites, mitigation, and remediation.
@@ -155,11 +183,11 @@ This tool complements [node2shell-check](https://github.com/CompleTetech-Securit
 - [Validation](docs/VALIDATION.md): test coverage, example reproduction, and visual checks.
 - [Changelog](CHANGELOG.md).
 
-## Agent skill
+### Agent skill
 
 The [agent skill](skills/http2shell-check/SKILL.md) invokes this CLI using authorized local inventories, including after separate installation. To install it separately, copy the entire `skills/http2shell-check/` directory to `.agents/skills/http2shell-check/` in your chosen project, or to your agent's personal skill directory. Preserve any existing installation before copying. The installed skill locates the checker separately; it does not bundle another implementation.
 
-## Development
+### Development
 
 ```sh
 python -m unittest -v
@@ -169,12 +197,28 @@ git diff --check
 
 Tests use synthetic inputs and mocks only. See [docs/VALIDATION.md](docs/VALIDATION.md) for what the suite covers and how the synthetic example report is regenerated.
 
-## Contributing and security
+### Contributing and security
 
 Open a focused issue and pull request; see [CONTRIBUTING.md](CONTRIBUTING.md). Report sensitive checker flaws privately as described in [SECURITY.md](SECURITY.md).
 
-## License and branding
+## License
 
 Licensed under [AGPL-3.0](LICENSE), including commercial use under its terms, or under a separately agreed [commercial license](LICENSING.md) from CompleteTech LLC. Names and logos have [separate brand restrictions](BRAND_ASSETS.md).
 
-<p align="center"><a href="https://complete.tech"><img src="assets/logo.png" alt="CompleteTech LLC" width="160"></a><br>Built by CompleteTech LLC · Innovation at Every Integration</p>
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->

@@ -1,0 +1,5 @@
+for: CompleteTech-Security/http2shell-check
+subtitle: Brotli decoder flaw across runtimes and packages
+chips:
+  key:
+  - CVE-2026-111497
