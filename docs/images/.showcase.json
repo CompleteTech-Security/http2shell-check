@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -44,7 +44,7 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "edc0a3ce9f795cf3cec75c1c220a3dfd0f8a1145d60163e286c158f80dddf7b2",
+ "fingerprint": "42b6d10cd4fd0829141e199fbff61f427bf560e65cb9f8cef3e7544ddb69c5fd",
  "inputs": {
   "description": "Check Brotli and runtime versions for CVE-2026-111497 (HTTP2Shell) offline, with CompleteTech LLC reports.",
   "icon_sha256": "d83cd46d27f7d89608a781544478857c72a93ebef65ded8ceb15f1f8923d6b34",
@@ -106,7 +106,7 @@
      "text": "AGPL-3.0 or commercial"
     }
    ],
-   "fingerprint": "edc0a3ce9f795cf3cec75c1c220a3dfd0f8a1145d60163e286c158f80dddf7b2",
+   "fingerprint": "42b6d10cd4fd0829141e199fbff61f427bf560e65cb9f8cef3e7544ddb69c5fd",
    "icon_source": "repo",
    "px": [
     2560,
@@ -118,7 +118,7 @@
   },
   "card.svg": {
    "bytes": 24366,
-   "fingerprint": "edc0a3ce9f795cf3cec75c1c220a3dfd0f8a1145d60163e286c158f80dddf7b2",
+   "fingerprint": "42b6d10cd4fd0829141e199fbff61f427bf560e65cb9f8cef3e7544ddb69c5fd",
    "repository_id": 1433779392,
    "sha256": "4937a572f4ff4cd8d2fb4de118f64f684c7fc95a3a94a66136b35608da3c7951"
   }
